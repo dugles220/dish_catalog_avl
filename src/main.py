@@ -38,20 +38,20 @@ def main():
             operation = operands[0]
         except:
             print("Error: INPUT")
-            return
+            continue
 
 
         if operation == "PUT":
 
             if len(operands) < 3:
                 print("Error: INPUT")
-                return
+                continue
             try:
                 name = operands[1]
                 price = int(operands[2])
             except:
                 print("Error: INPUT")
-                return
+                continue
 
             catalog.put(name, price)
 
@@ -59,7 +59,7 @@ def main():
 
             if len(operands) < 2:
                 print("Error: INPUT")
-                return
+                continue
 
             name = operands[1]
 
@@ -69,7 +69,7 @@ def main():
 
             if len(operands) < 2:
                 print("Error: INPUT")
-                return
+                continue
             
             name = operands[1]
 
@@ -79,7 +79,8 @@ def main():
 
             if len(operands) < 3:
                 print("Error: INPUT")
-                return
+                continue
+
             low = operands[1]
             high = operands[2]
 
@@ -89,7 +90,7 @@ def main():
 
             if len(operands) < 2:
                 print("Error: INPUT")
-                return
+                continue
 
             name = operands[1]
 

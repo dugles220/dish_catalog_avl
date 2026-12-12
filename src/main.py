@@ -16,6 +16,7 @@ def main():
         return
     elif init != 1:
         print("Error: COMMAND")
+        return
 
 
     try:
@@ -28,7 +29,11 @@ def main():
 
     for _ in range(commands_count):
 
-        operands = input().split()
+        try:
+            operands = input().split()
+        except:
+            print("Error: INPUT")
+            return
 
         operation = operands[0]
 

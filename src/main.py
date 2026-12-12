@@ -3,6 +3,9 @@ from src.modules.dish_catalog import DishCatalog
 import re
 
 MANUAL_NUM = 6 
+MAX_COMMANDS_COUNT = 100_000
+MAX_WORD_LEN = 64
+MIN_WORD_LEN = 1
 
 def main():
 
@@ -156,7 +159,7 @@ def print_manual():
 
 def parse_name(name):
 
-    if not 1 <= len(name) <= 64:
+    if not MIN_WORD_LEN <= len(name) <= MAX_WORD_LEN:
         return False
 
     if not re.fullmatch(r"[A-Za-z0-9_-]+", name):

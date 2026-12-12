@@ -108,3 +108,16 @@ class AVLTree:
 
     def erase(self, name):
         return self._erase(self.root, name)
+
+    def _lower_bound(self, name, v, candidate):
+
+        if v is None:
+            return candidate
+
+        if v.name >= name:
+            return self._lower_bound(name, v.left, v)
+        else:
+            return self._lower_bound(name, v.right, candidate)
+
+    def lower_bound(self, name):
+        return self._lower_bound(name, self.root, None)

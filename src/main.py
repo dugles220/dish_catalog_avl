@@ -4,9 +4,13 @@ MANUAL_NUM = 6
 
 def main():
 
-    print("Course work for option 4.1, created by Kushaev Dmitrii")
+    print("Course work for option 4.1, created by Kushaev Dmitrii.")
 
-    init = int(input())
+    try:
+        init = int(input())
+    except:
+        print("Error: INPUT")
+        return
     if init == MANUAL_NUM:
         print_manual()
         return

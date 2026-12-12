@@ -189,14 +189,15 @@ def test_lower_bound():
     for name in ["a", "c", "d", "e", "g", "o", "k", "x", "z"]:
         tree.insert(name, 0)
 
-    assert tree.lower_bound("b").name == "c"
     assert tree.lower_bound("a").name == "a"
+    assert tree.lower_bound("b").name == "c"
     assert tree.lower_bound("~") == None
     assert tree.lower_bound("0").name == "a"
     assert tree.lower_bound("f").name == "g"
     assert tree.lower_bound("y").name == "z"
     assert tree.lower_bound("e").name == "e"
     assert tree.lower_bound("j").name == "k"
-    
 
-test_lower_bound()
+    tree = AVLTree()
+
+    assert tree.lower_bound("a") == None

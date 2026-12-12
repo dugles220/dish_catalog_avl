@@ -71,6 +71,7 @@ class AVLTree:
         elif name > v.name:
             v.right = self._insert(v.right, name, price)
         else:
+            v.price = price
             return v
 
         return self.rebalance(v)

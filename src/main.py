@@ -14,6 +14,8 @@ def main():
     if init == MANUAL_NUM:
         print_manual()
         return
+    elif init != 1:
+        print("Error: INPUT")
 
     commands_count = int(input())
 

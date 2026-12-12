@@ -1,5 +1,7 @@
 from src.modules.dish_catalog import DishCatalog
 
+import re
+
 MANUAL_NUM = 6 
 
 def main():
@@ -49,6 +51,10 @@ def main():
             try:
                 name = operands[1]
 
+                if not parse_name(name):
+                    print("Error: INPUT")
+                    continue
+
                 if any(ch in operands[2] for ch in ["+", ".", "e"]):
  
                     print("Error: INPUT")
@@ -67,7 +73,15 @@ def main():
                 print("Error: INPUT")
                 continue
 
-            name = operands[1]
+            try:
+                name = operands[1]
+
+                if not parse_name(name):
+                    print("Error: INPUT")
+                    continue
+            except:
+                print("Error: INPUT")
+                continue
 
             catalog.get(name)
 
@@ -77,7 +91,15 @@ def main():
                 print("Error: INPUT")
                 continue
             
-            name = operands[1]
+            try:
+                name = operands[1]
+
+                if not parse_name(name):
+                    print("Error: INPUT")
+                    continue
+            except:
+                print("Error: INPUT")
+                continue
 
             catalog.delete(name)
 
@@ -87,8 +109,16 @@ def main():
                 print("Error: INPUT")
                 continue
 
-            low = operands[1]
-            high = operands[2]
+            try:
+                low = operands[1]
+                high = operands[2]
+
+                if not parse_name(low) or not parse_name(high):
+                    print("Error: INPUT")
+                    continue
+            except:
+                print("Error: INPUT")
+                continue
 
             catalog.range(low, high)
 
@@ -98,7 +128,15 @@ def main():
                 print("Error: INPUT")
                 continue
 
-            name = operands[1]
+            try:
+                name = operands[1]
+
+                if not parse_name(name):
+                    print("Error: INPUT")
+                    continue
+            except:
+                print("Error: INPUT")
+                continue
 
             catalog.lower(name)
 
@@ -115,5 +153,15 @@ def print_manual():
     print("RANGE lo hi - get all items whose names are not smaller"
           "than 'lo' and not longer than 'hi'")
     print("LOWER name - get item whose name is not less than 'name'")
+
+def parse_name(name):
+
+    if not 1 <= len(name) <= 64:
+        return False
+
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+        return False
+
+    return True
 
 main()

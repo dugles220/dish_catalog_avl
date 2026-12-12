@@ -1,1 +1,86 @@
-print("Hello world!")
+from src.modules.dish_catalog import DishCatalog
+
+MANUAL_NUM = 6 
+
+def main():
+
+    print("Course work for option 4.1, created by Kushaev Dmitrii")
+
+    init = int(input())
+    if init == MANUAL_NUM:
+        print_manual()
+        return
+
+    commands_count = int(input())
+
+    catalog = DishCatalog()
+
+    for _ in range(commands_count):
+
+        operands = input().split()
+
+        operation = operands[0]
+
+        if operation == "PUT":
+
+            if len(operands) < 3:
+                print("Error: INPUT")
+                return
+            try:
+                name = operands[1]
+                price = int(operands[2])
+            except:
+                print("Error: INPUT")
+                return
+
+            catalog.put(name, price)
+
+        elif operation == "GET":
+
+            if len(operands) < 2:
+                print("Error: INPUT")
+                return
+
+            name = operands[1]
+
+            catalog.get(name)
+
+        elif operation == "DEL":
+
+            if len(operands) < 2:
+                print("Error: INPUT")
+                return
+            
+            name = operands[1]
+
+            catalog.delete(name)
+
+        elif operation == "RANGE":
+
+            if len(operands) < 3:
+                print("Error: INPUT")
+                return
+            low = operands[1]
+            high = operands[2]
+
+            catalog.range(low, high)
+
+        elif operation == "LOWER":
+
+            if len(operands) < 2:
+                print("Error: INPUT")
+                return
+
+            name = operands[1]
+
+            catalog.lower(name)
+
+        else:
+            print("Error: COMMAND")
+         
+
+
+def print_manual():
+    pass
+
+main()

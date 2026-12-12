@@ -15,9 +15,14 @@ def main():
         print_manual()
         return
     elif init != 1:
-        print("Error: INPUT")
+        print("Error: COMMAND")
 
-    commands_count = int(input())
+
+    try:
+        commands_count = int(input())
+    except:
+        print("Error: INPUT")
+        return
 
     catalog = DishCatalog()
 

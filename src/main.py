@@ -31,11 +31,11 @@ def main():
 
         try:
             operands = input().split()
+            operation = operands[0]
         except:
             print("Error: INPUT")
             return
 
-        operation = operands[0]
 
         if operation == "PUT":
 

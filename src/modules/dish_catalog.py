@@ -1,11 +1,18 @@
 from src.modules.AVLTree import AVLTree
 
+MAX_PRICE = 1_000_000_000
+
 class DishCatalog:
 
     def __init__(self):
         self.tree = AVLTree()
 
     def put(self, name, price):
+
+        if not 0 <= price <= MAX_PRICE:
+            print("Error: RANGE")
+            return
+
         self.tree.insert(name, price)
         print("OK")
 

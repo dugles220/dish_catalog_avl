@@ -45,7 +45,7 @@ def main():
 
         if operation == "PUT":
 
-            if len(operands) < 3:
+            if not len(operands) == 3:
                 print("Error: INPUT")
                 continue
             try:
@@ -69,7 +69,7 @@ def main():
 
         elif operation == "GET":
 
-            if len(operands) < 2:
+            if not len(operands) == 2:
                 print("Error: INPUT")
                 continue
 
@@ -87,7 +87,7 @@ def main():
 
         elif operation == "DEL":
 
-            if len(operands) < 2:
+            if not len(operands) == 2:
                 print("Error: INPUT")
                 continue
             
@@ -105,7 +105,7 @@ def main():
 
         elif operation == "RANGE":
 
-            if len(operands) < 3:
+            if not len(operands) == 3:
                 print("Error: INPUT")
                 continue
 
@@ -124,7 +124,7 @@ def main():
 
         elif operation == "LOWER":
 
-            if len(operands) < 2:
+            if not len(operands) == 2:
                 print("Error: INPUT")
                 continue
 

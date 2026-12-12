@@ -84,30 +84,35 @@ class AVLTree:
         return v
 
     def _erase(self, v, name):
+
         if v is None:
-            return None
+            return None, False
 
         if name < v.name:
-            v.left = self._erase(v.left, name)
+            v.left, deleted = self._erase(v.left, name)
 
         elif name > v.name:
-            v.right = self._erase(v.right, name)
+            v.right, deleted = self._erase(v.right, name)
 
         else:
+            deleted = True
+
             if v.left is None:
-                return v.right
+                return v.right, deleted
 
             if v.right is None:
-                return v.left
+                return v.left, deleted
 
             replacement = self.minimum(v.right).name
-            v.right = self._erase(v.right, replacement)
             v.name = replacement
+            v.right, _ = self._erase(v.right, replacement)
 
-        return self.rebalance(v)
+        return self.rebalance(v), deleted
+
 
     def erase(self, name):
-        return self._erase(self.root, name)
+        self.root, deleted = self._erase(self.root, name)
+        return deleted
 
     def _lower_bound(self, name, v, candidate):
 

@@ -110,7 +110,7 @@ def test_erase():
 
     tree = AVLTree()
 
-    assert tree.erase("a") is None
+    assert tree.erase("a") is False
     check_invariants(tree)
 
     def create_tree():
@@ -124,23 +124,23 @@ def test_erase():
 
     tree = create_tree()
 
-    assert tree.erase("a") is not None
+    assert tree.erase("a") is True
     assert tree.find("b") is not None
     assert tree.find("c") is not None
     check_invariants(tree)
 
-    assert tree.erase("b") is not None
+    assert tree.erase("b") is True
     assert tree.find("c") is not None
     check_invariants(tree)
 
     tree = create_tree()
 
-    assert tree.erase("b") is not None
+    assert tree.erase("b") is True
     assert tree.find("a") is not None
     assert tree.find("c") is not None
     check_invariants(tree)
 
-    assert tree.erase("d")
+    assert tree.erase("d") is False
     check_invariants(tree)
 
     assert tree.find("a") is not None
@@ -227,6 +227,3 @@ def test_range_items():
     tree = AVLTree()
 
     assert get_names(tree.range_items("a", "z")) == []
-
-
-test_range_items()

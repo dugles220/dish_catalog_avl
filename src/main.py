@@ -81,6 +81,12 @@ def main():
 
 
 def print_manual():
-    pass
+
+    print("PUT name price - add item to the catalog")
+    print("GET name - get the price of the item")
+    print("DEL name - delete item from the catalog")
+    print("RANGE lo hi - get all items whose names are not smaller"
+          "than 'lo' and not longer than 'hi'")
+    print("LOWER name - get item whose name is not less than 'name'")
 
 main()

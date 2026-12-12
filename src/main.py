@@ -48,6 +48,12 @@ def main():
                 continue
             try:
                 name = operands[1]
+
+                if any(ch in operands[2] for ch in ["+", ".", "e"]):
+ 
+                    print("Error: INPUT")
+                    continue
+
                 price = int(operands[2])
             except:
                 print("Error: INPUT")

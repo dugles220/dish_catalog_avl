@@ -121,3 +121,25 @@ class AVLTree:
 
     def lower_bound(self, name):
         return self._lower_bound(name, self.root, None)
+
+    def range_items(self, low, high):
+
+        items = []
+
+        def range(node):
+
+            if node is None:
+                return
+
+            if node.name > low:
+                range(node.left)
+
+            if low <= node.name <= high:
+                items.append(node)
+
+            if node.name < high:
+                range(node.right)
+
+        range(self.root)
+
+        return items

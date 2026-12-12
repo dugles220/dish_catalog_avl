@@ -104,9 +104,10 @@ class AVLTree:
             if v.right is None:
                 return v.left, deleted
 
-            replacement = self.minimum(v.right).name
-            v.name = replacement
-            v.right, _ = self._erase(v.right, replacement)
+            replacement = self.minimum(v.right)
+            v.name = replacement.name
+            v.price = replacement.price
+            v.right, _ = self._erase(v.right, replacement.name)
 
         return self.rebalance(v), deleted
 

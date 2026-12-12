@@ -25,6 +25,10 @@ def main():
         print("Error: INPUT")
         return
 
+    if commands_count < 0:
+        print("Error: INPUT")
+        return
+
     catalog = DishCatalog()
 
     for _ in range(commands_count):

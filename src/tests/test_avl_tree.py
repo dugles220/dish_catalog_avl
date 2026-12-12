@@ -201,3 +201,32 @@ def test_lower_bound():
     tree = AVLTree()
 
     assert tree.lower_bound("a") == None
+    
+
+def test_range_items():
+
+    tree = AVLTree()
+    for name in ["a", "c", "d", "e", "g", "o", "k", "x", "z"]:
+        tree.insert(name, 0)
+
+    def get_names(items):
+
+        if len(items) == 0:
+            return items
+
+        for i in range(len(items)):
+            items[i] = items[i].name
+        return items
+
+    assert get_names(tree.range_items("a", "d")) == ["a", "c", "d"]
+    assert get_names(tree.range_items("a", "z")) == ["a", "c", "d", "e", "g", "k", "o", "x", "z"]
+    assert get_names(tree.range_items("0", "1")) == []
+    assert get_names(tree.range_items("0", "a")) == ["a"]
+    assert get_names(tree.range_items("x", "~")) == ["x", "z"]
+
+    tree = AVLTree()
+
+    assert get_names(tree.range_items("a", "z")) == []
+
+
+test_range_items()

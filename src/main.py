@@ -30,7 +30,7 @@ def main():
         print("Error: INPUT")
         return
 
-    if commands_count < 0:
+    if not 0 <= commands_count < MAX_COMMANDS_COUNT:
         print("Error: INPUT")
         return
 
